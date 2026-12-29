@@ -23,7 +23,12 @@ jobs:
           config_timezone: Asia/Shanghai
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-          # 第一条修复日历被右移裁切（上游 bug），第二条取消模板默认的灰度滤镜
+          config_padding: "0, 16" # 默认会在底部多留 11% 空白
+          # 画布宽度设为 README 内容区宽度（模板固定为 480）
+          extras_js: document.querySelector("svg").setAttribute("width", "846")
+          # white-space 修复日历被右移裁切（上游 bug）；filter 取消模板默认的灰度；
+          # margin-bottom 收紧日历下方空白；keyframes 放宽模板 360px 的高度上限，否则变宽后的日历会被裁掉
           extras_css: |
             .isocalendar { white-space: normal; }
-            .isocalendar svg { filter: none !important; }
+            .isocalendar svg { filter: none !important; margin-bottom: -60px; }
+            @keyframes stdout-animation { from { max-height: 0; } to { max-height: 600px; } }
